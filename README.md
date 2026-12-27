@@ -7,6 +7,13 @@ tests, and Apache Airflow orchestrates the pipeline in Docker Compose.
 
 ![Airflow orchestrates three parallel Python ingestion tasks, dbt models in BigQuery Bronze, Silver and Gold, and three data quality checks.](docs/pipeline-flow.svg)
 
+## Successful Airflow run
+
+All seven tasks in `marketing_daily` succeeded in Docker Compose, from
+preparing the report window through ingestion, transformation and data quality.
+
+![Airflow Grid showing all seven marketing_daily tasks in the Success state.](docs/airflow-run-success.png)
+
 ## Warehouse
 
 | Layer | Output |
