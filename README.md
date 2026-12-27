@@ -22,9 +22,11 @@ preparing the report window through ingestion, transformation and data quality.
 | Silver | 15 models standardizing accounts, campaigns, ad groups, ads and daily performance. Performance models merge a rolling three-day reporting window. |
 | Gold | 3 dimensions, 1 daily performance fact and 3 daily aggregates for game and country, campaign, and creative format. |
 
-The performance fact has one row per report date, platform, account, ad and
-country. Gold aggregates sum spend, impressions, clicks, installs, purchases
-and revenue before calculating ratios such as CTR, CPI and ROAS.
+The Gold table `fact_ad_performance_daily` held **15,426 fact records** in
+BigQuery as of December 27, 2026, with one row per report date, platform,
+account, ad and country. Gold aggregates sum spend, impressions, clicks,
+installs, purchases and revenue before calculating ratios such as CTR, CPI
+and ROAS.
 
 The `marketing_daily` DAG runs one ingestion task per platform, followed by
 Silver, Gold and data quality checks. The checks verify date and platform
