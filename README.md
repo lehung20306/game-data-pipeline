@@ -5,14 +5,7 @@ sandbox data into BigQuery for campaign and game performance analysis.
 Python handles API ingestion, dbt builds the warehouse models and runs data
 tests, and Apache Airflow orchestrates the pipeline in Docker Compose.
 
-```mermaid
-flowchart LR
-  A["Meta Ads, TikTok Ads, Google Ads"] --> B["Python ingestion"]
-  B --> C["BigQuery Bronze"]
-  C --> D["dbt Silver"]
-  D --> E["dbt Gold"]
-  E --> F["dbt data tests"]
-```
+![Airflow orchestrates three parallel Python ingestion tasks, dbt models in BigQuery Bronze, Silver and Gold, and three data quality checks.](docs/pipeline-flow.svg)
 
 ## Warehouse
 

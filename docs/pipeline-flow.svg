@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="676" viewBox="0 0 1200 676" role="img" aria-labelledby="title desc">
+  <title id="title">Game Ads Data Pipeline</title>
+  <desc id="desc">Airflow in Docker Compose prepares a three-day window, loads Bronze from three sandbox APIs in parallel, builds Silver and Gold with dbt, and runs three data quality tests. BigQuery stores Bronze, Silver, and Gold.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4.5 L0 9 Z" fill="#57718a"/>
+    </marker>
+    <style>
+      text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #20354a; }
+      .title { font-size: 37px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 17px; fill: #d2e5f5; }
+      .section { font-size: 19px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #39536d; }
+      .card-title { font-size: 20px; font-weight: 700; }
+      .arrow { fill: none; stroke: #57718a; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="674" rx="25" fill="#f3f7fb" stroke="#ccd9e6" stroke-width="2"/>
+  <path d="M25 1 H1175 Q1199 1 1199 25 V119 H1 V25 Q1 1 25 1Z" fill="#132a42"/>
+  <text x="38" y="54" class="title">Game Ads Data Pipeline</text>
+  <text x="40" y="87" class="subtitle">Marketing analytics warehouse  ·  Python, Airflow, dbt and BigQuery</text>
+
+  <text x="36" y="157" class="section">Airflow orchestration</text>
+  <text x="1164" y="156" text-anchor="end" class="detail">Docker Compose  /  marketing_daily</text>
+  <rect x="35" y="174" width="1130" height="112" rx="14" fill="#e5edf6" stroke="#ccd9e6"/>
+  <g fill="#fff" stroke="#cbd8e6">
+    <rect x="49" y="191" width="204" height="78" rx="10"/>
+    <rect x="273" y="191" width="204" height="78" rx="10"/>
+    <rect x="497" y="191" width="204" height="78" rx="10"/>
+    <rect x="721" y="191" width="204" height="78" rx="10"/>
+    <rect x="945" y="191" width="204" height="78" rx="10"/>
+  </g>
+  <g class="arrow">
+    <path d="M255 230 H270"/>
+    <path d="M479 230 H494"/>
+    <path d="M703 230 H718"/>
+    <path d="M927 230 H942"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="151" y="222" class="label">Prepare window</text>
+    <text x="151" y="245" class="detail">D−3 to D−1</text>
+    <text x="375" y="222" class="label">Load Bronze</text>
+    <text x="375" y="245" class="detail">Three parallel Python tasks</text>
+    <text x="599" y="222" class="label">Build Silver</text>
+    <text x="599" y="245" class="detail">dbt run</text>
+    <text x="823" y="222" class="label">Build Gold</text>
+    <text x="823" y="245" class="detail">dbt run</text>
+    <text x="1047" y="222" class="label">Check quality</text>
+    <text x="1047" y="245" class="detail">dbt test</text>
+  </g>
+
+  <text x="36" y="331" class="section">Data flow</text>
+  <rect x="273" y="348" width="876" height="214" rx="14" fill="#e5edf6" stroke="#ccd9e6"/>
+  <text x="291" y="376" class="label">BigQuery</text>
+  <text x="1131" y="375" text-anchor="end" class="detail">Production datasets</text>
+  <rect x="35" y="391" width="202" height="152" rx="12" fill="#fff" stroke="#b8cadc"/>
+  <rect x="290" y="391" width="263" height="152" rx="12" fill="#fff9ed" stroke="#e4bd73"/>
+  <rect x="578" y="391" width="263" height="152" rx="12" fill="#f5faff" stroke="#abc5e0"/>
+  <rect x="866" y="391" width="266" height="152" rx="12" fill="#fffbdd" stroke="#dbc66c"/>
+  <g class="arrow">
+    <path d="M241 466 H285"/>
+    <path d="M555 466 H573"/>
+    <path d="M843 466 H861"/>
+  </g>
+  <text x="51" y="424" class="card-title">Sandbox APIs</text>
+  <text x="51" y="456" class="detail">Meta Ads</text>
+  <text x="51" y="482" class="detail">TikTok Ads</text>
+  <text x="51" y="508" class="detail">Google Ads</text>
+  <text x="306" y="424" class="card-title">Bronze</text>
+  <text x="306" y="456" class="detail">Raw JSON and source metadata</text>
+  <text x="306" y="482" class="detail">Account snapshots</text>
+  <text x="306" y="508" class="detail">Append raw reports and entities</text>
+  <text x="594" y="424" class="card-title">Silver</text>
+  <text x="594" y="456" class="detail">15 standardized models</text>
+  <text x="594" y="482" class="detail">Normalize and deduplicate</text>
+  <text x="594" y="508" class="detail">Rolling incremental MERGE</text>
+  <text x="882" y="424" class="card-title">Gold</text>
+  <text x="882" y="456" class="detail">3 dimensions and 1 daily fact</text>
+  <text x="882" y="482" class="detail">3 daily aggregates</text>
+  <text x="882" y="508" class="detail">CTR, CPI, ROAS and other KPIs</text>
+
+  <rect x="35" y="584" width="1130" height="57" rx="12" fill="#dbefe8" stroke="#b3d8cb"/>
+  <text x="52" y="619" class="label">Quality gates</text>
+  <text x="249" y="619" class="detail">Date and platform coverage</text>
+  <text x="560" y="619" class="detail">Unique daily fact grain</text>
+  <text x="855" y="619" class="detail">Aggregate totals reconcile to fact</text>
+</svg>
