@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ env_var('GCP_PROJECT_ID', target.project) }}"
+    schema: bronze
+    tables:
+      - name: google_ad_raw
+      - name: google_adgroup_raw
+      - name: google_campaign_raw
+      - name: google_customer_raw
+      - name: google_geo_target_raw
+      - name: google_reporting_raw
+      - name: meta_account_raw
+      - name: meta_ad_raw
+      - name: meta_adset_raw
+      - name: meta_campaign_raw
+      - name: meta_insight_raw
+      - name: tiktok_ad_raw
+      - name: tiktok_adgroup_raw
+      - name: tiktok_advertiser_raw
+      - name: tiktok_campaign_raw
+      - name: tiktok_reporting_raw

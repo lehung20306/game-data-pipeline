@@ -1,0 +1,44 @@
+# Game Ads Data Pipeline
+
+A marketing data pipeline that brings Meta Ads, TikTok Ads, and Google Ads
+sandbox data into BigQuery for campaign and game performance analysis.
+Python handles API ingestion, dbt builds the warehouse models and runs data
+tests, and Apache Airflow orchestrates the pipeline in Docker Compose.
+
+```mermaid
+flowchart LR
+  A["Meta Ads, TikTok Ads, Google Ads"] --> B["Python ingestion"]
+  B --> C["BigQuery Bronze"]
+  C --> D["dbt Silver"]
+  D --> E["dbt Gold"]
+  E --> F["dbt data tests"]
+```
+
+## Warehouse
+
+| Layer | Output |
+| --- | --- |
+| Bronze | Raw JSON with source, account ID and extraction timestamp. Account tables hold the latest snapshot. Other raw tables append. |
+| Silver | 15 models standardizing accounts, campaigns, ad groups, ads and daily performance. Performance models merge a rolling three-day reporting window. |
+| Gold | 3 dimensions, 1 daily performance fact and 3 daily aggregates for game and country, campaign, and creative format. |
+
+The performance fact has one row per report date, platform, account, ad and
+country. Gold aggregates sum spend, impressions, clicks, installs, purchases
+and revenue before calculating ratios such as CTR, CPI and ROAS.
+
+The `marketing_daily` DAG runs one ingestion task per platform, followed by
+Silver, Gold and data quality checks. The checks verify date and platform
+coverage, uniqueness at the fact grain, and reconciliation of spend, installs
+and revenue between the fact and each aggregate.
+
+## Run locally with Docker
+
+1. Copy `.env.example` to `.env` and fill in your sandbox configuration.
+2. Copy `game_ads_transform/profiles.example.yml` to
+   `game_ads_transform/profiles.yml`. Set its BigQuery project to the same
+   value as `GCP_PROJECT_ID` and set the location to match your datasets.
+3. Make Google Application Default Credentials available to the container,
+   then start Airflow with the [Docker setup instructions](docker/README.md).
+4. Open [Airflow](http://localhost:8080), unpause `marketing_daily` and trigger
+   it with a `run_date` that has sandbox data for the previous three days.
+   The run writes to `bronze`, `silver` and `gold` in the configured project.

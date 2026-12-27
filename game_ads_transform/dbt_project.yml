@@ -1,0 +1,41 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'game_ads_transform'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'game_ads_transform'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+models:
+  game_ads_transform:
+    silver:
+      +schema: silver
+      +materialized: table
+      performance:
+        +materialized: incremental
+        +incremental_strategy: merge
+        +unique_key: [platform, ad_id, report_date]
+        # dbt compares list keys with "=". Add the two nullable keys separately.
+        +incremental_predicates:
+          - "DBT_INTERNAL_DEST.account_id IS NOT DISTINCT FROM DBT_INTERNAL_SOURCE.account_id"
+          - "DBT_INTERNAL_DEST.country_code IS NOT DISTINCT FROM DBT_INTERNAL_SOURCE.country_code"
+    gold:
+      +schema: gold
+      +materialized: table
